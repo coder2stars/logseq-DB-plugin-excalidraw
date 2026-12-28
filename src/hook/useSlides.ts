@@ -1,6 +1,6 @@
 import { exportToBlob } from '@excalidraw/excalidraw'
-import type { ExcalidrawElement, ExcalidrawFrameElement, Theme } from '@excalidraw/excalidraw/types/element/types'
-import type { BinaryFiles, ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types'
+import type { ExcalidrawElement, ExcalidrawFrameElement, Theme } from '@excalidraw/excalidraw/element/types'
+import type { BinaryFiles, ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { useAtom } from 'jotai'
 import { groupBy } from 'lodash-es'
 

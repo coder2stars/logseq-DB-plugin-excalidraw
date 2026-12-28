@@ -1,4 +1,4 @@
-import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types/types'
+import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types'
 import { CgClose } from 'react-icons/cg'
 
 import useSlides from '@/hook/useSlides'

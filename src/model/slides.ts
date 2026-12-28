@@ -1,4 +1,4 @@
-import type { ExcalidrawFrameElement } from '@excalidraw/excalidraw/types/element/types'
+import type { ExcalidrawFrameElement } from '@excalidraw/excalidraw/element/types'
 import { atom } from 'jotai'
 
 export const framesAtom = atom<

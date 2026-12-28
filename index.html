@@ -5,6 +5,11 @@
     <link rel="icon" type="image/svg+xml" href="/src/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vite App</title>
+    <script>
+      // Excalidraw 0.18 loads fonts from EXCALIDRAW_ASSET_PATH. Point it at the fonts bundled in
+      // dist/fonts. Absolute URL: Excalidraw resolves relative paths against location.origin.
+      window.EXCALIDRAW_ASSET_PATH = new URL('./', window.location.href).href
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,4 +1,4 @@
-import type { LibraryItems } from '@excalidraw/excalidraw/types/types'
+import type { LibraryItems } from '@excalidraw/excalidraw/types'
 import type { BlockEntity } from '@logseq/libs/dist/LSPlugin.user'
 
 import { DEFAULT_EXCALIDRAW_LIBRARY_ITEMS, EXCALIDRAW_FILE_PROMPT } from '@/lib/constants'

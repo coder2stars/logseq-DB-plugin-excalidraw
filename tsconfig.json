@@ -2,6 +2,7 @@
   "extends": "@haydenull/fabric/tsconfig/tsconfig.json",
   "compilerOptions": {
     "target": "ESNext",
+    "moduleResolution": "bundler",
     "baseUrl": "./",
     "paths": {
       "@/*": ["./src/*"],

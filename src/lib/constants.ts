@@ -1,4 +1,4 @@
-import type { AppState } from '@excalidraw/excalidraw/types/types'
+import type { AppState } from '@excalidraw/excalidraw/types'
 
 import { type ExcalidrawData } from '@/type'
 

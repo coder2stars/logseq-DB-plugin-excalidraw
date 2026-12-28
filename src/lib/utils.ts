@@ -1,5 +1,5 @@
-import { type Language } from '@excalidraw/excalidraw/types/i18n'
-import type { AppState, LibraryItems } from '@excalidraw/excalidraw/types/types'
+import { type Language } from '@excalidraw/excalidraw/i18n'
+import type { AppState, LibraryItems } from '@excalidraw/excalidraw/types'
 import type { BlockEntity, PageEntity, PageIdentity } from '@logseq/libs/dist/LSPlugin.user'
 import { type ClassValue, clsx } from 'clsx'
 import dayjs from 'dayjs'
