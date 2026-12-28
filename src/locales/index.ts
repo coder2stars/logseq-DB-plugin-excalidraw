@@ -1,4 +1,4 @@
-import type { Language } from '@excalidraw/excalidraw/types/i18n'
+import type { Language } from '@excalidraw/excalidraw/i18n'
 import { merge } from 'lodash-es'
 
 import { getLangCode } from '@/lib/utils'

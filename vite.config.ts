@@ -1,7 +1,26 @@
 import react from '@vitejs/plugin-react'
+import { cpSync } from 'fs'
 import { resolve } from 'path'
-import { defineConfig } from 'vite'
+import { type Plugin, defineConfig } from 'vite'
 import usePluginImport from 'vite-plugin-importer'
+
+/**
+ * Bundle Excalidraw's fonts so the editor works offline and makes no request to a CDN.
+ * index.html points window.EXCALIDRAW_ASSET_PATH at this folder.
+ */
+const copyExcalidrawFonts = (): Plugin => ({
+  name: 'copy-excalidraw-fonts',
+  apply: 'build',
+  closeBundle() {
+    cpSync(
+      resolve(__dirname, 'node_modules/@excalidraw/excalidraw/dist/prod/fonts'),
+      resolve(__dirname, 'dist/fonts'),
+      {
+        recursive: true,
+      },
+    )
+  },
+})
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -13,11 +32,19 @@ export default defineConfig({
       libraryDirectory: 'es',
       style: 'css',
     }),
+    copyExcalidrawFonts(),
   ],
   base: './',
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),
+    },
+  },
+  optimizeDeps: {
+    esbuildOptions: {
+      // Excalidraw 0.18 locales use "arbitrary module namespace identifier names" (es2022),
+      // not supported by Vite's default dev pre-bundling target. Build target is already esnext.
+      target: 'es2022',
     },
   },
   build: {

@@ -1,3 +1,5 @@
+// Excalidraw 0.18 ships its editor styles separately; load them before the plugin's own styles
+import '@excalidraw/excalidraw/index.css'
 import '@logseq/libs'
 import React from 'react'
 import { type Root, createRoot } from 'react-dom/client'
