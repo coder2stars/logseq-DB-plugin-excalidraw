@@ -10,7 +10,7 @@ import TagSelector from '@/components/TagSelector'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Toaster } from '@/components/ui/toaster'
-import { getExcalidrawInfoFromPage, getExcalidrawPages, getTags, setTheme } from '@/lib/utils'
+import { createLoadErrorSvg, getExcalidrawInfoFromPage, getExcalidrawPages, getTags, setTheme } from '@/lib/utils'
 import { tagsAtom } from '@/model/tags'
 
 /**
@@ -22,17 +22,20 @@ const getAllPages = async (): Promise<IPageWithDrawing[]> => {
 
   const theme = await logseq.App.getStateFromStore<Theme>('ui/theme')
   const promises = pages.map(async (page) => {
-    const { excalidrawData, rawBlocks } = await getExcalidrawInfoFromPage(page.name)
-    const svg = await exportToSvg({
-      elements: excalidrawData?.elements ?? [],
-      // appState: ,
-      appState: {
-        ...(excalidrawData?.appState ?? {}),
-        exportWithDarkMode: theme === 'dark',
-      },
-      exportPadding: 20,
-      files: excalidrawData?.files ?? null,
-    })
+    const { excalidrawData, rawBlocks, meta, status } = await getExcalidrawInfoFromPage(page.originalName ?? page.name)
+    const svg =
+      status !== 'ok'
+        ? createLoadErrorSvg(status)
+        : await exportToSvg({
+            elements: excalidrawData?.elements ?? [],
+            // appState: ,
+            appState: {
+              ...(excalidrawData?.appState ?? {}),
+              exportWithDarkMode: theme === 'dark',
+            },
+            exportPadding: 20,
+            files: excalidrawData?.files ?? null,
+          })
     const width = Number(svg.getAttribute('width')) || 100
     const height = Number(svg.getAttribute('height')) || 80
     // display svg in full screen based on aspect radio
@@ -46,14 +49,12 @@ const getAllPages = async (): Promise<IPageWithDrawing[]> => {
       svg.style.height = PREVIEW_WINDOW.height + 'px'
     }
 
-    const firstBlock = rawBlocks?.[0]
-    const drawAlias = firstBlock?.properties?.excalidrawPluginAlias
-    const drawTag = firstBlock?.properties?.excalidrawPluginTag
     return {
       ...page,
+      drawAlias: meta.alias,
+      drawTag: meta.tag,
+      drawPropertyTarget: meta.propertyTarget,
       drawSvg: svg,
-      drawAlias,
-      drawTag,
       drawRawBlocks: rawBlocks,
     }
   })
